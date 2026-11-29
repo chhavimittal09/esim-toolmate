@@ -1,0 +1,17 @@
+{
+  "_comment": "Example showing how to register an extra tool. The iverilog entry is an UNVERIFIED example: confirm the apt id and the version output on your machine before relying on it. Use with: python main.py --config config/tools.example.json list",
+  "schema_version": 1,
+  "tools": {
+    "iverilog": {
+      "display_name": "Icarus Verilog",
+      "description": "Example entry (unverified).",
+      "executables": {"windows": ["iverilog"], "linux": ["iverilog"]},
+      "version": {"args": ["-V"], "pattern": "version (\\d+(?:\\.\\d+)*)", "timeout": 20},
+      "policy": {"minimum_version": null, "allow_upgrade": true},
+      "packages": {
+        "windows": {"manager": "winget", "id": null, "notes": "No verified winget id."},
+        "linux": {"manager": "apt", "id": "iverilog", "notes": "Unverified example."}
+      }
+    }
+  }
+}

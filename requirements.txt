@@ -1,0 +1,3 @@
+# eSim ToolMate has NO runtime dependencies: it uses only the Python 3.10+ standard library.
+# Optional developer tools (not required to run the project or its tests):
+#   coverage>=7      (python -m coverage run -m unittest discover -s tests)

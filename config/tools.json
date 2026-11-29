@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "tools": {
+    "kicad": {
+      "display_name": "KiCad",
+      "description": "Schematic capture and PCB design suite.",
+      "executables": {
+        "windows": ["kicad-cli"],
+        "linux": ["kicad-cli"]
+      },
+      "presence_executables": {
+        "linux": ["kicad"]
+      },
+      "extra_search_paths": {
+        "windows": ["%ProgramFiles%/KiCad/*/bin/kicad-cli.exe"]
+      },
+      "version": {
+        "args": ["--version"],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)*)",
+        "timeout": 20
+      },
+      "policy": {
+        "minimum_version": null,
+        "allow_upgrade": true
+      },
+      "packages": {
+        "windows": {
+          "manager": "winget",
+          "id": "KiCad.KiCad",
+          "notes": "Identifier is checked at run time with 'winget show' (see: python main.py verify-packages). kicad-cli is not always on PATH, so the default install folder is searched."
+        },
+        "linux": {
+          "manager": "apt",
+          "id": "kicad",
+          "notes": "Ubuntu archive package. Its version depends on the Ubuntu release and may be older than the KiCad project's latest release. kicad-cli only exists in KiCad 7 or newer; older packages are detected by presence only."
+        }
+      }
+    },
+    "ngspice": {
+      "display_name": "Ngspice",
+      "description": "Open-source mixed-level circuit simulator.",
+      "executables": {
+        "windows": ["ngspice_con", "ngspice"],
+        "linux": ["ngspice"]
+      },
+      "extra_search_paths": {
+        "windows": ["C:/Spice64/bin/ngspice_con.exe", "C:/Spice64/bin/ngspice.exe"]
+      },
+      "version": {
+        "args": ["--version"],
+        "pattern": "ngspice-(\\d+(?:\\.\\d+)*)",
+        "timeout": 20
+      },
+      "policy": {
+        "minimum_version": null,
+        "allow_upgrade": true
+      },
+      "packages": {
+        "windows": {
+          "manager": "winget",
+          "id": null,
+          "notes": "No winget package identifier has been verified for Ngspice, so automated installation is unsupported on Windows. Check 'winget search ngspice'; if an official package exists, put its id here. Otherwise install manually from https://ngspice.sourceforge.io/download.html (detection still works if it is placed in C:/Spice64 or on PATH)."
+        },
+        "linux": {
+          "manager": "apt",
+          "id": "ngspice",
+          "notes": "Ubuntu archive package."
+        }
+      }
+    }
+  }
+}
