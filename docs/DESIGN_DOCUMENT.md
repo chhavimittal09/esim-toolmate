@@ -1,6 +1,12 @@
 # eSim ToolMate - Design Document
 
-Status: proof of concept for the FOSSEE eSim Semester Long Internship (Autumn 2026) screening task 5. Items are labelled **Implemented and unit-tested (mocked)**, **Implemented, needs manual verification**, or **Future**.
+**Submitted by:** Chhavi Mittal
+
+**Academic Details:** Second-year B.Tech, Indira Gandhi Delhi Technical University for Women (IGDTUW)
+
+**Screening Task:** Task 5 - Automated Tool Manager
+
+**Status:** Proof of concept developed for the FOSSEE eSim Semester Long Internship (Autumn 2026) screening task. Implementation status is specified for each feature.
 
 ## 1. Abstract
 
@@ -12,8 +18,8 @@ Setting up eSim requires several third-party tools, each installed differently p
 
 ## 3. Objectives and scope
 
-In scope: detection, version reading, missing-dependency report, install and upgrade through winget/apt, update discovery, dry-run, logging, JSON-extensible registry, unit tests.
-Out of scope: GUI, macOS/other Linux distributions, downloading installers directly, modifying PATH, installing eSim itself, encoding official eSim version requirements (none were verified, so none are claimed).
+**In scope:** Tool detection and versioning, dependency reporting, winget/apt installation and upgrades, update discovery, dry-run, logging, JSON-extensible registry and unit tests.
+**Out of scope:** GUI, macOS/other Linux distributions, direct installer downloads, PATH modification, eSim installation and official version requirements.
 
 ## 4. Requirements mapping to the screening task
 
@@ -25,8 +31,8 @@ Out of scope: GUI, macOS/other Linux distributions, downloading installers direc
 | Update discovery, distinguishing "update available" | `core/update_manager.py`, `updates` | Implemented; parsers tested on synthetic samples |
 | Explicit approval | `Installer`, `UpdateManager`, `cli.prompt_confirm` | Implemented, unit-tested (including against a stateful fake system) |
 | Logs | `utils/logger.py`, `logs` | Implemented, unit-tested |
-| Dry-run | `--dry-run` | Implemented; tests assert that every command it runs is on an allowlist of read-only commands |
-| Unsupported platform / missing manager | `UnsupportedPlatformAdapter`, adapters' `is_supported` | Implemented, unit-tested |
+| Dry-run | `--dry-run` | Implemented; tests verify allowlisted commands runs |
+| Unsupported platform / missing manager | `UnsupportedPlatformAdapter`, adapters `is_supported` | Implemented, unit-tested |
 | JSON registry | `config/tools.json`, `core/config_manager.py` | Implemented, unit-tested |
 
 ## 5. System architecture
